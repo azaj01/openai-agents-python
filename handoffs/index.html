@@ -572,6 +572,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../sandbox/custom-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build a sandbox provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../sandbox/memory/" class="md-nav__link">
         
   
@@ -5300,7 +5328,7 @@
 <li><code>input_history</code>: the input history before <code>Runner.run(...)</code> started.</li>
 <li><code>pre_handoff_items</code>: items generated before the agent turn where the handoff was invoked.</li>
 <li><code>new_items</code>: items generated during the current turn, including the handoff call and handoff output items.</li>
-<li><code>input_items</code>: optional items to forward to the next agent instead of <code>new_items</code>, allowing you to filter model input while keeping <code>new_items</code> intact for session history.</li>
+<li><code>input_items</code>: optional items to forward to the next agent instead of <code>new_items</code>, allowing you to filter model input while keeping <code>new_items</code> intact for streaming and session history.</li>
 <li><code>run_context</code>: the active <a class="autorefs autorefs-internal" title="RunContextWrapper
 
 
@@ -5358,7 +5386,7 @@
   " href="../ref/handoffs/#agents.handoffs.Handoff.input_filter"><code>input_filter</code></a> takes precedence for that specific handoff.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Handoffs stay within a single run. Input guardrails still apply only to the first agent in the chain, and output guardrails only to the agent that produces the final output. Use tool guardrails when you need checks around each custom function-tool call inside the workflow.</p>
+<p>Handoffs stay within a single run. By default, input guardrails apply only to the first agent. Set <code>RunConfig(run_handoff_input_guardrails=True)</code> to <a href="../guardrails/#input-guardrails-after-a-handoff">check each destination agent's input</a> before its first model call. Output guardrails apply only to the agent that produces the final output. Use tool guardrails when you need checks around each custom function-tool call inside the workflow.</p>
 </div>
 <p>There are some common patterns (for example removing all tool calls from the history), which are implemented for you in <a class="autorefs autorefs-internal" href="../ref/extensions/handoff_filters/#agents.extensions.handoff_filters"><code>agents.extensions.handoff_filters</code></a></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">handoff</span>
@@ -5375,6 +5403,9 @@
 <li>This will automatically remove all tool-related items from the history when <code>FAQ agent</code> is called.</li>
 </ol>
 <p><code>remove_all_tools</code> removes structured tool items. It does not redact tool arguments or results already copied into ordinary messages or nested-history summaries. Use a custom input filter to remove or redact those message contents when needed.</p>
+<p>If the model calls a function and hands off in the same response, <code>remove_all_tools</code> can drop the completed call and its result. If the run then pauses for approval, <code>RunState.from_json()</code> can fail to restore it.</p>
+<p>If your app manages the history and can store both items, leave the handoff unfiltered and keep nested history off. Use <a href="../running_agents/#call-model-input-filter"><code>call_model_input_filter</code></a> on every request to the receiving agent, including later runs. Omit the call and result with the matching <code>call_id</code> and any reasoning items tied to that call. The saved run, session history, and stream events can still contain these items.</p>
+<p>With <code>Runner.run_streamed</code>, the runner can emit <code>tool_called</code> and <code>handoff_requested</code> before <code>remove_all_tools</code> runs. The filter removes the output items from <code>new_items</code>, so you can see those calls without the corresponding <code>tool_output</code> and <code>handoff_occured</code> events. To track the active agent, read <code>new_agent</code> on <code>agent_updated_stream_event</code>.</p>
 <h2 id="recommended-prompts">Recommended prompts</h2>
 <p>To make sure that LLMs understand handoffs properly, we recommend including information about handoffs in your agents. We have a suggested prefix in <a class="autorefs autorefs-internal" title="RECOMMENDED_PROMPT_PREFIX
 

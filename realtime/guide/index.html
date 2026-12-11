@@ -572,6 +572,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../sandbox/custom-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build a sandbox provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../sandbox/memory/" class="md-nav__link">
         
   
@@ -5493,8 +5521,10 @@
 <li>Model choice is configured at the session level, not per agent.</li>
 <li>Structured outputs are not supported.</li>
 <li>Voice can be configured, but it cannot change after the session has already produced spoken audio.</li>
-<li>Instructions, function tools, handoffs, hooks, and output guardrails all still work.</li>
+<li>Realtime agents support instructions, function tools, handoffs, and output guardrails.</li>
+<li><code>RealtimeSession</code> does not call the lifecycle hooks you pass to <code>RealtimeAgent</code>. <code>RealtimeRunner</code> does not accept run hooks.</li>
 </ul>
+<p>To observe model responses, tool calls, and handoffs, iterate over <a href="#events-history-and-interruptions">session events</a>. To decide whether a function tool can run, use <a href="#tool-approvals">tool approvals</a>. The <code>tool_start</code> event does not pause execution.</p>
 <p><code>RealtimeSessionModelSettings</code> supports both a newer nested <code>audio</code> config and older flat aliases. Prefer the nested shape for new code, and start with <code>gpt-realtime-2.1</code> for new realtime agents:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">runner</span> <span class="o">=</span> <span class="n">RealtimeRunner</span><span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">starting_agent</span><span class="o">=</span><span class="n">agent</span><span class="p">,</span>
@@ -5523,7 +5553,6 @@
 <li><code>audio.output.voice</code>, <code>audio.output.speed</code></li>
 <li><code>output_modalities</code></li>
 <li><code>tool_choice</code></li>
-<li><code>prompt</code></li>
 <li><code>tracing</code></li>
 </ul>
 <p>Useful run-level settings on <code>RealtimeRunner(config=...)</code> include:</p>
@@ -5678,9 +5707,11 @@
 </span></code></pre></div>
 <p>Usage is reported only when the model provider includes it in the completed response. The cumulative value covers responses received by that <code>RealtimeSession</code>; it is not a cross-session total.</p>
 <h3 id="interruptions-and-playback-tracking">Interruptions and playback tracking</h3>
-<p>When the user interrupts the assistant, the session emits <code>audio_interrupted</code> and updates history so the server-side conversation stays aligned with what the user actually heard.</p>
+<p>With the built-in OpenAI Realtime transports, <code>await session.interrupt()</code> requests cancellation of the active model response, including a text-only response. If your app buffers audio, stop local playback when the session emits <code>audio_interrupted</code>.</p>
 <p>In low-latency local playback, the default playback tracker is often enough. In remote or delayed playback scenarios, especially telephony, use <a class="autorefs autorefs-internal" title="RealtimePlaybackTracker" href="../../ref/realtime/model/#agents.realtime.model.RealtimePlaybackTracker"><code>RealtimePlaybackTracker</code></a> so the interrupted response is truncated at the actual playback position rather than assuming all generated audio has already been heard.</p>
 <p>The Twilio example in <a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime/twilio/twilio_handler.py"><code>examples/realtime/twilio/twilio_handler.py</code></a> shows this pattern.</p>
+<p>Interrupting a response does not cancel a running function tool or undo its effects. With <code>async_tool_calls=True</code> (the default), the session runs the tool in the background. The model can reply to a follow-up message before the SDK sends the tool result. The SDK does not send a placeholder result while the tool runs. With <code>async_tool_calls=False</code>, the session waits for the tool while handling the function call, which can delay the reply.</p>
+<p>For example, give each refund an ID that your app can look up with the payment service. If the user asks to stop a refund, acknowledge the stop request right away. Check the refund by ID before reporting the outcome or retrying. Even if the service has no record yet, the tool can still submit the refund. While the outcome is unknown, tell the user you're checking and don't retry.</p>
 <h2 id="tools-approvals-handoffs-and-guardrails">Tools, approvals, handoffs, and guardrails</h2>
 <h3 id="function-tools">Function tools</h3>
 <p>Realtime agents support function tools during live conversations:</p>

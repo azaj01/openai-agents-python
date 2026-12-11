@@ -572,6 +572,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../sandbox/custom-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build a sandbox provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../sandbox/memory/" class="md-nav__link">
         
   
@@ -1377,6 +1405,17 @@
     <span class="md-ellipsis">
       
         Chat Completions compatibility options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-tool-results-on-later-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing tool results on later turns
       
     </span>
   </a>
@@ -5830,6 +5869,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#missing-tool-results-on-later-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing tool results on later turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#structured-outputs-support" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6083,11 +6133,12 @@
 
   
       dataclass
-  " href="../ref/agent/#agents.agent.Agent"><code>Agent</code></a> does not specify a model, the Agents SDK uses <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a> with <code>reasoning.effort="none"</code> and <code>verbosity="low"</code> by default for cost-sensitive, high-volume agent workflows. Applications that need frontier capability can explicitly set <code>model="gpt-5.6-sol"</code> and choose <code>model_settings</code> that are appropriate for the workload.</p>
-<p>If you want to switch to other models like <code>gpt-5.6-sol</code>, there are two ways to configure your agents.</p>
+  " href="../ref/agent/#agents.agent.Agent"><code>Agent</code></a> does not specify a model, the Agents SDK uses <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a> with <code>reasoning.effort="none"</code> and <code>verbosity="low"</code> by default for cost-sensitive, high-volume agent workflows. Applications that need frontier capability can explicitly set <code>model="gpt-6.2-sol"</code> and choose <code>model_settings</code> that are appropriate for the workload.</p>
+<p>If you used a saved OpenAI prompt to select a model or configure its settings, set <code>Agent.model</code> and <code>Agent.model_settings</code> explicitly. Build the instructions and run input in your application code. See <a href="../agents/#prompt-templates">Migrating from saved prompts</a>.</p>
+<p>If you want to switch to another model like <code>gpt-6.2-sol</code>, there are two ways to configure your agents.</p>
 <h3 id="default-model">Default model</h3>
 <p>First, if you want to consistently use a specific model for all agents that do not set a custom model, set the <code>OPENAI_DEFAULT_MODEL</code> environment variable before running your agents.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_DEFAULT_MODEL</span><span class="o">=</span>gpt-5.6-sol
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_DEFAULT_MODEL</span><span class="o">=</span>gpt-6.2-sol
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python3<span class="w"> </span>my_awesome_agent.py
 </span></code></pre></div>
 <p>Second, you can set a default model for a run via <code>RunConfig</code>. If you don't set a model for an agent, this run's model will be used.</p>
@@ -6101,7 +6152,7 @@
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">Runner</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">agent</span><span class="p">,</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="s2">&quot;Hello&quot;</span><span class="p">,</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">run_config</span><span class="o">=</span><span class="n">RunConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-5.6-sol&quot;</span><span class="p">),</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">run_config</span><span class="o">=</span><span class="n">RunConfig</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-6.2-sol&quot;</span><span class="p">),</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">)</span>
 </span></code></pre></div>
 <h4 id="gpt-5-models">GPT-5 models</h4>
@@ -6143,22 +6194,16 @@
 
   
       dataclass
-  " href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>, the effective model on the actual Responses request determines which computer-tool payload the SDK sends. When the agent does not set <code>model</code>, normal SDK model-selection precedence applies. The built-in SDK default, currently <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a>, supports the GA built-in <code>computer</code> tool. If <code>OPENAI_DEFAULT_MODEL</code> or <code>RunConfig.model</code> overrides that default, select a model that supports computer use. Set <code>model</code> on the agent when you want to choose a different capability and cost profile for the computer-use workload; for example, <code>model="gpt-5.6"</code> uses the alias that OpenAI routes to GPT-5.6 Sol. Explicit <code>computer-use-preview</code> requests keep the older <code>computer_use_preview</code> payload.</p>
-<p>Prompt-managed calls are the main exception. If a prompt template specifies the model and the SDK omits <code>model</code> from the request, the SDK defaults to the preview-compatible computer payload so it does not guess which model the prompt pins. To keep the GA path in that flow, either make a supported GA model such as <code>model="gpt-5.6"</code> explicit on the request or force the GA selector with <code>ModelSettings(tool_choice="computer")</code> or <code>ModelSettings(tool_choice="computer_use")</code>.</p>
+  " href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>, the effective model on the actual Responses request determines which computer-tool payload the SDK sends. When the agent does not set <code>model</code>, normal SDK model-selection precedence applies. The built-in SDK default, currently <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a>, supports the GA built-in <code>computer</code> tool. If <code>OPENAI_DEFAULT_MODEL</code> or <code>RunConfig.model</code> overrides that default, select a model that supports computer use. Set <code>model</code> on the agent when you want to choose a different capability and cost profile for the computer-use workload; for example, <code>model="gpt-6.2-sol"</code> selects GPT-6.2 Sol. Explicit <code>computer-use-preview</code> requests keep the older <code>computer_use_preview</code> payload.</p>
 <p>With a registered <a class="autorefs autorefs-internal" title="ComputerTool
 
 
   
       dataclass
   " href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>, <code>tool_choice="computer"</code>, <code>"computer_use"</code>, and <code>"computer_use_preview"</code> are normalized to the built-in selector that matches the effective request model. If no <code>ComputerTool</code> is registered, those strings continue to behave like ordinary function names.</p>
-<p>Preview-compatible requests must serialize <code>environment</code> and display dimensions up front, so prompt-managed flows that use a <a class="autorefs autorefs-internal" title="ComputerProvider
-
-
-  
-      dataclass
-  " href="../ref/tool/#agents.tool.ComputerProvider"><code>ComputerProvider</code></a> factory should either pass a concrete <code>Computer</code> or <code>AsyncComputer</code> instance or force the GA selector before sending the request. See <a href="../tools/#computertool-and-the-responses-computer-tool">Tools</a> for the full migration details.</p>
+<p>See <a href="../tools/#computertool-and-the-responses-computer-tool">Tools</a> for details on computer tool payloads and provider factories.</p>
 <h4 id="non-gpt-5-models">Non-GPT-5 models</h4>
-<p>If you pass a non–GPT-5 model name without custom <code>model_settings</code>, the SDK reverts to generic <code>ModelSettings</code> compatible with any model.</p>
+<p>For GPT-6.2 Sol, the SDK defaults to low text verbosity and lets the API choose the reasoning effort. Pass <code>ModelSettings(reasoning=Reasoning(effort="low"))</code> to set the effort explicitly. The SDK uses generic <code>ModelSettings</code> for models outside the GPT-5-and-newer reasoning family.</p>
 <h3 id="responses-only-tool-features">Responses-only tool features</h3>
 <p>The following tool features are supported only with OpenAI Responses models:</p>
 <ul>
@@ -6185,7 +6230,7 @@
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">set_default_openai_responses_transport</span><span class="p">(</span><span class="s2">&quot;websocket&quot;</span><span class="p">)</span>
 </span></code></pre></div>
-<p>This affects OpenAI Responses models that result when the default OpenAI provider resolves a model name (including string model names such as <code>"gpt-5.6-sol"</code>).</p>
+<p>This affects OpenAI Responses models that result when the default OpenAI provider resolves a model name (including string model names such as <code>"gpt-6.2-sol"</code>).</p>
 <p>Transport selection happens when the SDK resolves a model name into a model instance. If you pass a concrete <a class="autorefs autorefs-internal" title="Model" href="../ref/models/interface/#agents.models.interface.Model"><code>Model</code></a> object, its transport is already fixed: <a class="autorefs autorefs-internal" title="OpenAIResponsesWSModel" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesWSModel"><code>OpenAIResponsesWSModel</code></a> uses websocket, <a class="autorefs autorefs-internal" title="OpenAIResponsesModel" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesModel"><code>OpenAIResponsesModel</code></a> uses HTTP, and <a class="autorefs autorefs-internal" title="OpenAIChatCompletionsModel" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a> stays on Chat Completions. If you pass <code>RunConfig(model_provider=...)</code>, that provider controls transport selection instead of the global default.</p>
 <h4 id="provider-or-run-level-setup">Provider or run-level setup</h4>
 <p>You can also configure websocket transport per provider or per run:</p>
@@ -6286,7 +6331,7 @@
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Research coordinator&quot;</span><span class="p">,</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">instructions</span><span class="o">=</span><span class="s2">&quot;Delegate independent research tasks, then synthesize the findings.&quot;</span><span class="p">,</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">model</span><span class="o">=</span><span class="n">OpenAIHostedMultiAgentModel</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-5.6-sol&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;max_concurrent_subagents&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}),</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">model</span><span class="o">=</span><span class="n">OpenAIHostedMultiAgentModel</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-6.2-sol&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;max_concurrent_subagents&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}),</span>
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>Constructing <code>OpenAIHostedMultiAgentModel</code> enables <code>multi_agent.enabled</code> and sends the <code>OpenAI-Beta: responses_multi_agent=v1</code> WebSocket header. The model uses the default OpenAI client unless <code>openai_client</code> is provided. If <code>max_concurrent_subagents</code> is omitted, the service default is used.</p>
@@ -6411,7 +6456,7 @@
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">spanish_agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Spanish agent&quot;</span><span class="p">,</span>
 </span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">instructions</span><span class="o">=</span><span class="s2">&quot;You only speak Spanish.&quot;</span><span class="p">,</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-5-mini&quot;</span><span class="p">,</span>  <span class="c1"># (1)!</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-6.2-sol&quot;</span><span class="p">,</span>  <span class="c1"># (1)!</span>
 </span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="p">)</span>
 </span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
 </span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="n">english_agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
@@ -6426,7 +6471,7 @@
 </span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Triage agent&quot;</span><span class="p">,</span>
 </span><span id="__span-12-21"><a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>    <span class="n">instructions</span><span class="o">=</span><span class="s2">&quot;Handoff to the appropriate agent based on the language of the request.&quot;</span><span class="p">,</span>
 </span><span id="__span-12-22"><a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>    <span class="n">handoffs</span><span class="o">=</span><span class="p">[</span><span class="n">spanish_agent</span><span class="p">,</span> <span class="n">english_agent</span><span class="p">],</span>
-</span><span id="__span-12-23"><a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-5.6-sol&quot;</span><span class="p">,</span>
+</span><span id="__span-12-23"><a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-6.2-sol&quot;</span><span class="p">,</span>
 </span><span id="__span-12-24"><a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="p">)</span>
 </span><span id="__span-12-25"><a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>
 </span><span id="__span-12-26"><a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>
@@ -6550,7 +6595,7 @@ retention control. Do not combine a direct <code>ModelSettings</code> field with
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Assistant&quot;</span><span class="p">,</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-5.6-sol&quot;</span><span class="p">,</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-6.2-sol&quot;</span><span class="p">,</span>
 </span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="n">model_settings</span><span class="o">=</span><span class="n">ModelSettings</span><span class="p">(</span>
 </span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>        <span class="n">retry</span><span class="o">=</span><span class="n">ModelRetrySettings</span><span class="p">(</span>
 </span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>            <span class="n">max_retries</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
@@ -6695,7 +6740,9 @@ retention control. Do not combine a direct <code>ModelSettings</code> field with
 <li>Use <a class="autorefs autorefs-internal" title="OpenAIChatCompletionsModel" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a>. There are examples <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/">here</a>.</li>
 </ol>
 <h3 id="chat-completions-compatibility-options">Chat Completions compatibility options</h3>
-<p>When you route through Chat Completions, the SDK preserves compatibility by silently dropping Responses-only fields that Chat Completions cannot send, such as <code>previous_response_id</code>, <code>conversation_id</code>, the Responses API <code>prompt</code> field, or tool outputs that are not text-only. If you want those mismatches to fail fast during development, enable strict feature validation on the OpenAI provider:</p>
+<p>When you start a Chat Completions run, omit <code>conversation_id</code> and <code>previous_response_id</code> and keep <code>auto_previous_response_id=False</code>. Otherwise, the runner can send a tool result without the matching call. On resume, these defaults leave the settings saved in <code>RunState</code> unchanged.</p>
+<p>To <a href="../running_agents/#choose-a-memory-strategy">keep history across runs</a>, use a session or pass <code>result.to_input_list()</code> with the next user message. If you redact data in <code>call_model_input_filter</code>, check earlier items each time the runner includes them.</p>
+<p>The OpenAI Chat Completions adapter warns when it ignores an explicit conversation ID, response ID, or legacy <code>prompt</code> configuration. It also warns when it replaces a tool result that has no text. Set <code>strict_feature_validation=True</code> to raise an error in these cases. With <code>auto_previous_response_id=True</code> alone, a fresh run has no response ID to validate.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">OpenAIProvider</span><span class="p">,</span> <span class="n">RunConfig</span><span class="p">,</span> <span class="n">Runner</span>
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">provider</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span>
@@ -6713,7 +6760,8 @@ retention control. Do not combine a direct <code>ModelSettings</code> field with
 <p>If you use <a class="autorefs autorefs-internal" title="MultiProvider" href="../ref/models/multi_provider/#agents.models.multi_provider.MultiProvider"><code>MultiProvider</code></a>, pass <code>openai_strict_feature_validation=True</code> instead.</p>
 <p>The OpenAI Chat Completions API can return audio output, but <a class="autorefs autorefs-internal" title="OpenAIChatCompletionsModel" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a> does not currently convert audio output into Agents SDK run items. If a non-streaming message or streaming delta contains audio output, the adapter raises <code>AgentsException("Audio is not currently supported")</code> instead of returning a partial or empty result. Use <a href="../realtime/guide/">Realtime agents</a> or <a href="../voice/quickstart/">Voice agents</a> for SDK-managed audio workflows.</p>
 <p>If a streaming or non-streaming Chat Completions response ends with <code>finish_reason="length"</code> before producing assistant text, a tool call, or a refusal, the adapter raises <a class="autorefs autorefs-internal" title="ModelBehaviorError" href="../ref/exceptions/#agents.exceptions.ModelBehaviorError"><code>ModelBehaviorError</code></a>. The SDK treats this empty result as token- or reasoning-budget exhaustion, not as a content-policy refusal, so model-refusal handlers do not run for it.</p>
-<p>Some OpenAI-compatible Chat Completions providers stream tool-call deltas in chunks that are not reliable enough for incremental SDK processing. In that case, enable streamed tool-call buffering so the SDK emits tool calls only after the provider stream finishes:</p>
+<p>Some providers return <code>finish_reason="content_filter:&lt;reason&gt;"</code> with no text, refusal, or tool calls. To recognize these responses as refusals, set <code>recognize_extended_content_filter=True</code> on <code>OpenAIChatCompletionsModel</code>. This also handles a bare <code>content_filter</code> with a missing message and applies to streaming, including buffered streams. By default, the adapter synthesizes a refusal only for a bare <code>content_filter</code> with an empty message or an empty stream.</p>
+<p>To wait for the full arguments before the SDK emits any function calls, set <code>buffer_streamed_tool_calls=True</code>. The SDK then emits the calls when the Chat Completions stream ends.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAIProvider</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="n">provider</span> <span class="o">=</span> <span class="n">OpenAIProvider</span><span class="p">(</span>
@@ -6722,6 +6770,10 @@ retention control. Do not combine a direct <code>ModelSettings</code> field with
 </span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>For <a class="autorefs autorefs-internal" title="MultiProvider" href="../ref/models/multi_provider/#agents.models.multi_provider.MultiProvider"><code>MultiProvider</code></a>, use <code>openai_buffer_streamed_tool_calls=True</code>.</p>
+<p>The SDK uses each tool call's <code>index</code> to match argument fragments to the right call. If the provider omits the index, the SDK can combine arguments from different calls. With buffering enabled, it can reject the response instead. If your provider returns complete calls without streaming, use <code>await Runner.run(agent, prompt)</code> with the same model.</p>
+<h3 id="missing-tool-results-on-later-turns">Missing tool results on later turns</h3>
+<p>If a Chat Completions request omits a saved tool result, use <code>await session.get_items()</code> to compare the <code>call_id</code> values on the <code>function_call</code> items. When different calls share an ID across turns, the runner can omit earlier results and send the latest call under the wrong user message.</p>
+<p>The provider or gateway should assign a unique ID to each new call in the conversation and keep the original ID when replaying the same call. Updating the provider or gateway leaves existing session history unchanged.</p>
 <h3 id="structured-outputs-support">Structured outputs support</h3>
 <p>Some model providers don't have support for <a href="https://platform.openai.com/docs/guides/structured-outputs">structured outputs</a>. This sometimes results in an error that looks something like this:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>BadRequestError: Error code: 400 - {&#39;error&#39;: {&#39;message&#39;: &quot;&#39;response_format.type&#39; : value is not one of the allowed values [&#39;text&#39;,&#39;json_object&#39;]&quot;, &#39;type&#39;: &#39;invalid_request_error&#39;}}

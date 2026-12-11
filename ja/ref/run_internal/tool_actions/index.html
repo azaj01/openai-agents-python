@@ -335,7 +335,7 @@
   <span class="md-ellipsis">
     
   
-    構成
+    設定
   
 
     
@@ -568,6 +568,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../sandbox/custom-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    サンドボックスプロバイダーの構築
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../sandbox/memory/" class="md-nav__link">
         
   
@@ -688,7 +716,7 @@
   <span class="md-ellipsis">
     
   
-    リアルタイムエージェントガイド
+    Realtime エージェントガイド
   
 
     
@@ -1089,7 +1117,7 @@
   <span class="md-ellipsis">
     
   
-    ヒューマンインザループ
+    ヒューマン・イン・ザ・ループ
   
 
     
@@ -3479,7 +3507,7 @@ functions and approval plumbing live in tool_execution.py.</p>
 </span><span id="__span-0-624"><a id="__codelineno-0-624" name="__codelineno-0-624"></a>                <span class="n">log_tool_action_error</span><span class="p">(</span><span class="s2">&quot;Shell executor failed&quot;</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
 </span><span id="__span-0-625"><a id="__codelineno-0-625" name="__codelineno-0-625"></a>
 </span><span id="__span-0-626"><a id="__codelineno-0-626" name="__codelineno-0-626"></a>            <span class="n">raw_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-0-627"><a id="__codelineno-0-627" name="__codelineno-0-627"></a>            <span class="k">if</span> <span class="n">shell_output_payload</span><span class="p">:</span>
+</span><span id="__span-0-627"><a id="__codelineno-0-627" name="__codelineno-0-627"></a>            <span class="k">if</span> <span class="n">shell_output_payload</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 </span><span id="__span-0-628"><a id="__codelineno-0-628" name="__codelineno-0-628"></a>                <span class="n">raw_entries</span> <span class="o">=</span> <span class="n">shell_output_payload</span>
 </span><span id="__span-0-629"><a id="__codelineno-0-629" name="__codelineno-0-629"></a>            <span class="k">elif</span> <span class="n">output_text</span><span class="p">:</span>
 </span><span id="__span-0-630"><a id="__codelineno-0-630" name="__codelineno-0-630"></a>                <span class="n">raw_entries</span> <span class="o">=</span> <span class="p">[</span>
@@ -3993,7 +4021,7 @@ functions and approval plumbing live in tool_execution.py.</p>
 </span><span id="__span-0-624"><a id="__codelineno-0-624" name="__codelineno-0-624"></a>            <span class="n">log_tool_action_error</span><span class="p">(</span><span class="s2">&quot;Shell executor failed&quot;</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
 </span><span id="__span-0-625"><a id="__codelineno-0-625" name="__codelineno-0-625"></a>
 </span><span id="__span-0-626"><a id="__codelineno-0-626" name="__codelineno-0-626"></a>        <span class="n">raw_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-0-627"><a id="__codelineno-0-627" name="__codelineno-0-627"></a>        <span class="k">if</span> <span class="n">shell_output_payload</span><span class="p">:</span>
+</span><span id="__span-0-627"><a id="__codelineno-0-627" name="__codelineno-0-627"></a>        <span class="k">if</span> <span class="n">shell_output_payload</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 </span><span id="__span-0-628"><a id="__codelineno-0-628" name="__codelineno-0-628"></a>            <span class="n">raw_entries</span> <span class="o">=</span> <span class="n">shell_output_payload</span>
 </span><span id="__span-0-629"><a id="__codelineno-0-629" name="__codelineno-0-629"></a>        <span class="k">elif</span> <span class="n">output_text</span><span class="p">:</span>
 </span><span id="__span-0-630"><a id="__codelineno-0-630" name="__codelineno-0-630"></a>            <span class="n">raw_entries</span> <span class="o">=</span> <span class="p">[</span>
